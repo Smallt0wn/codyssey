@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Mac 단축키 연습장</title>
+  <style>
+    :root {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      color: #192538;
+      background: #f6f8fc;
+      font-synthesis: none;
+      --blue: #315dda;
+      --blue-soft: #edf2ff;
+      --ink: #192538;
+      --muted: #677589;
+      --border: #e4e9f2;
+      --green: #16734a;
+      --green-bg: #eefaf3;
+      --red: #b13f4d;
+      --red-bg: #fff0f0;
+      --gold: #f4b942;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse 65% 40% at 48% 0%, #e7edff 0%, rgba(231,237,255,0) 100%), #f6f8fc; }
+    button { font: inherit; cursor: pointer; }
+    button:focus-visible { outline: 3px solid #89a6ff; outline-offset: 3px; }
+    [hidden] { display: none !important; }
+    .app-shell { max-width: 1240px; margin: 0 auto; padding: 41px 30px 74px; }
+    .header { margin-bottom: 29px; }
+    .brand { display: flex; align-items: center; gap: 16px; }
+    .brand-mark { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 17px; color: #fff; background: linear-gradient(145deg, #5479ef, #304ebc); box-shadow: 0 12px 28px rgba(44,75,179,.2); font-size: 30px; font-weight: 600; }
+    h1 { margin: 0; font-size: 31px; letter-spacing: -1.35px; line-height: 1.35; font-weight: 800; }
+    .subtitle { margin: 5px 0 0; color: var(--muted); font-size: 14px; }
+    .tabs { display: flex; align-items: center; gap: 7px; padding: 7px; background: #fff; border: 1px solid var(--border); border-radius: 18px; box-shadow: 0 8px 28px rgba(34,54,91,.04); margin-bottom: 23px; }
+    .tab { flex: 1 1 0; border: 0; color: #657189; background: transparent; padding: 16px 12px; min-width: 0; border-radius: 12px; font-weight: 700; font-size: 15px; transition: background .15s, color .15s, box-shadow .15s; white-space: nowrap; }
+    .tab:hover { background: #f4f6fb; }
+    .tab[aria-selected="true"] { background: #315dda; color: #fff; box-shadow: 0 5px 13px rgba(49,93,218,.22); }
+    .panel { min-height: 0; }
+    .section-overline { font-size: 12px; color: var(--blue); font-weight: 800; letter-spacing: .1em; margin-bottom: 7px; }
+    .panel-heading { margin: 2px 1px 21px; display: flex; justify-content: space-between; align-items: end; gap: 16px; }
+    .panel-heading h2 { font-size: 24px; margin: 0; font-weight: 800; letter-spacing: -.7px; }
+    .panel-heading p { color: var(--muted); margin: 7px 0 0; font-size: 14px; }
+    .surface { background: #fff; border: 1px solid var(--border); border-radius: 23px; box-shadow: 0 12px 35px rgba(37,54,95,.045); }
+    .progress-surface { padding: 22px 29px 24px; margin-bottom: 16px; }
+    .progress-label-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 13px; font-size: 14px; font-weight: 700; }
+    .progress-label-row strong { font-size: 21px; color: var(--blue); font-weight: 800; letter-spacing: -.5px; }
+    .progress-label-row strong .total { color: #9ca9c0; font-size: 17px; }
+    .progress-track { height: 9px; background: #edf1f7; border-radius: 100px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0; background: linear-gradient(90deg, #4267e9, #7294ff); border-radius: inherit; transition: width .3s; }
+    .question-card { padding: 28px 33px 26px; min-height: 234px; transition: background .16s, border-color .16s; }
+    .question-card.is-wrong { background: var(--red-bg); border-color: #f7c9ce; }
+    .question-card.is-correct { background: var(--green-bg); border-color: #bce5cd; }
+    .question-top { color: var(--blue); font-weight: 800; font-size: 12px; letter-spacing: .07em; margin-bottom: 15px; }
+    .question-card h3 { font-size: 29px; line-height: 1.33; letter-spacing: -1px; margin: 0 0 7px; font-weight: 800; }
+    .question-desc { font-size: 15px; line-height: 1.7; margin: 0; color: var(--muted); }
+    .feedback { font-size: 14px; line-height: 1.7; min-height: 24px; margin-top: 16px; font-weight: 750; color: #64738b; }
+    .is-wrong .feedback { color: var(--red); }
+    .is-correct .feedback { color: var(--green); }
+    .question-actions { display: flex; justify-content: flex-end; align-items: center; gap: 12px; margin-top: 14px; }
+    .btn { appearance: none; border-radius: 12px; font-size: 14px; font-weight: 750; padding: 13px 20px; border: 1px solid transparent; transition: background .15s, transform .12s; }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--blue); color: white; box-shadow: 0 5px 16px rgba(49,93,218,.18); }
+    .btn-primary:hover { background: #254ec6; }
+    .btn-outline { border-color: #d6dfed; background: #fff; color: #34445e; }
+    .btn-outline:hover { background: #f5f7fc; }
+    .btn:disabled { opacity: .5; cursor: default; }
+    .keyboard-section { margin-top: 26px; }
+    .keyboard-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; padding: 0 2px; margin-bottom: 14px; }
+    .keyboard-title { margin: 0 0 4px; font-size: 19px; font-weight: 800; letter-spacing: -.5px; }
+    .keyboard-note { font-size: 13px; color: var(--muted); margin: 0; }
+    .live-keys { min-width: 215px; text-align: right; }
+    .live-keys .label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    .live-keys .value { font-size: 23px; color: var(--blue); min-height: 29px; font-weight: 850; white-space: nowrap; letter-spacing: .02em; }
+    .keyboard-frame { padding: 22px 24px 25px; border-radius: 23px; background: #e8ecf4; border: 1px solid #d9e0ea; box-shadow: 0 8px 0 #d4dbe7, 0 17px 33px rgba(42,58,94,.12); overflow: hidden; }
+    .keyboard { --key-gap: 6px; display: flex; flex-direction: column; gap: var(--key-gap); user-select: none; -webkit-user-select: none; }
+    .key-row { display: flex; width: 100%; gap: var(--key-gap); height: 52px; }
+    .key-row.key-row-top { height: 38px; margin-bottom: 3px; }
+    .key { min-width: 0; flex: var(--u, 1) 1 0; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 1px; border-radius: 7px; border: 1px solid #d8dfeb; background: #fff; color: #34435d; box-shadow: 0 3px 0 #c6cfdd, 0 4px 6px rgba(44,57,86,.07); font-size: 15px; font-weight: 660; line-height: 1; transition: background .07s, border-color .07s, color .07s, box-shadow .07s; }
+    .key small { color: #8290a6; font-size: 9px; font-weight: 600; }
+    .key.wide-label { font-size: 18px; }
+    .key.is-active { color: #fff; border-color: #264ec6; background: #4970e9; box-shadow: 0 1px 0 #2852c3, 0 0 0 2px rgba(77,119,236,.2); transform: translateY(2px); }
+    .key.is-active small { color: #e0e7ff; }
+    .key.is-hint { outline: 3px solid var(--gold); outline-offset: -3px; box-shadow: 0 0 0 2px #f3c15a, 0 3px 0 #bca57b; }
+    .key.is-hint.is-active { color: white; box-shadow: 0 0 0 2px #f3c15a, 0 1px 0 #2852c3; }
+    .key-row-top .key { font-size: 11px; border-radius: 6px; }
+    .key-row-top .key small { display: none; }
+    .arrow-group { display: flex; flex: 3.2 1 0; min-width: 0; align-items: stretch; gap: var(--key-gap); }
+    .arrow-group > .key { flex: 1 1 0; }
+    .arrow-stack { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+    .arrow-stack .key { flex: 1 1 0; font-size: 13px; }
+    .time-intro { text-align: center; padding: 49px 30px 44px; }
+    .time-big { color: var(--blue); font-weight: 850; font-size: 66px; line-height: 1.1; letter-spacing: -3px; margin-bottom: 10px; }
+    .time-intro p { font-size: 15px; line-height: 1.7; color: var(--muted); margin: 0 0 24px; }
+    .time-intro .btn { min-width: 176px; }
+    .time-summary { display: flex; align-items: stretch; gap: 14px; margin-bottom: 15px; }
+    .timer-card { flex: 1 1 0; padding: 22px 27px 20px; }
+    .timer-value { font-size: 33px; font-weight: 850; color: var(--blue); letter-spacing: -1px; }
+    .timer-card .progress-track { margin-top: 10px; }
+    .time-stats { flex: 1.25 1 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; padding: 14px; }
+    .stat-mini { background: #f6f8fc; border-radius: 12px; padding: 12px; display: grid; place-content: center; gap: 4px; text-align: center; }
+    .stat-mini span { font-size: 12px; color: var(--muted); }
+    .stat-mini strong { font-size: 25px; letter-spacing: -.5px; font-weight: 800; }
+    .result { padding: 36px 40px 35px; }
+    .result-header { display: flex; align-items: center; gap: 14px; margin-bottom: 15px; }
+    .result-icon { width: 55px; height: 55px; display: grid; place-items: center; border-radius: 17px; background: #edf3ff; color: var(--blue); font-size: 29px; font-weight: 800; }
+    .result h2 { font-size: 27px; letter-spacing: -.9px; margin: 0 0 5px; }
+    .result-sub { color: var(--muted); font-size: 13px; margin: 0; }
+    .result-score { margin: 20px 0 11px; font-size: 32px; line-height: 1.4; font-weight: 850; letter-spacing: -1px; }
+    .result-score strong { color: var(--blue); }
+    .result-secondary { color: #596880; font-weight: 700; font-size: 15px; }
+    .result-divider { height: 1px; background: var(--border); margin: 27px 0 22px; }
+    .review-title { font-size: 17px; font-weight: 800; margin: 0 0 13px; }
+    .review-items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin: 0; padding: 0; list-style: none; }
+    .review-items li { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #f6f8fc; border: 1px solid #ebeff6; border-radius: 11px; padding: 13px 15px; font-size: 13px; font-weight: 650; }
+    .review-items li .combo { flex: 0 0 auto; white-space: nowrap; font-weight: 800; color: var(--blue); }
+    .no-review { color: var(--muted); font-size: 14px; margin: 0; }
+    .result-buttons { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 30px; }
+    .guide { padding: 6px 0 0; }
+    .guide-table-wrap { overflow: hidden; }
+    .guide-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+    .guide-table thead { background: #f2f5fb; color: #5e6d85; }
+    .guide-table th { text-align: left; font-size: 13px; padding: 18px 30px; font-weight: 800; }
+    .guide-table td { border-top: 1px solid #edf0f5; padding: 17px 30px; }
+    .guide-table td:first-child { width: 31%; color: #304db3; font-size: 16px; white-space: nowrap; font-weight: 800; }
+    .guide-table tr:hover td { background: #fbfcff; }
+    .unsupported { display: none; }
+    @media (max-width: 900px), (pointer: coarse) {
+      .app-shell { display: none; }
+      body { display: grid; place-items: center; min-height: 100dvh; padding: 25px; }
+      .unsupported { display: block; max-width: 430px; padding: 42px 26px; border-radius: 22px; border: 1px solid var(--border); background: #fff; color: var(--ink); text-align: center; font-size: 19px; line-height: 1.7; font-weight: 800; box-shadow: 0 14px 38px rgba(32,55,93,.08); }
+    }
+    .device-unsupported .app-shell { display: none; }
+    .device-unsupported .unsupported { display: block; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="unsupported">이 연습장은 Mac 컴퓨터의 키보드로 이용해 주세요.</div>
+  <div class="app-shell">
+    <header class="header">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">⌘</div>
+        <div>
+          <h1>Mac 단축키 연습장</h1>
+          <p class="subtitle">자주 쓰는 단축키, 직접 눌러 보며 익혀요.</p>
+        </div>
+      </div>
+    </header>
+    <nav class="tabs" aria-label="연습장 메뉴" role="tablist">
+      <button id="tab-practice" class="tab" role="tab" aria-controls="panel-practice" aria-selected="true" data-tab="practice">연습 모드</button>
+      <button id="tab-time" class="tab" role="tab" aria-controls="panel-time" aria-selected="false" data-tab="time">타임어택</button>
+      <button id="tab-vscode" class="tab" role="tab" aria-controls="panel-vscode" aria-selected="false" data-tab="vscode">VS Code</button>
+      <button id="tab-browser" class="tab" role="tab" aria-controls="panel-browser" aria-selected="false" data-tab="browser">브라우저</button>
+      <button id="tab-mac" class="tab" role="tab" aria-controls="panel-mac" aria-selected="false" data-tab="mac">Mac 기본</button>
+    </nav>
+    <main>
+      <section id="panel-practice" class="panel" role="tabpanel" aria-labelledby="tab-practice">
+        <div id="practice-play">
+          <div class="panel-heading">
+            <div><div class="section-overline">연습 모드</div><h2>연습 모드</h2><p>기능에 맞는 단축키를 직접 눌러 보세요.</p></div>
+          </div>
+          <div class="progress-surface surface">
+            <div class="progress-label-row"><span>문제 진행</span><strong><span id="practice-index">1</span> <span class="total">/ 15</span></strong></div>
+            <div class="progress-track" role="progressbar" aria-label="연습 진행률" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0" id="practice-progress-role"><div class="progress-fill" id="practice-bar"></div></div>
+          </div>
+          <article id="practice-card" class="question-card surface" aria-live="polite" aria-atomic="true">
+            <div class="question-top" id="practice-question-number">문제 01</div>
+            <h3 id="practice-question-title"></h3>
+            <p id="practice-question-desc" class="question-desc"></p>
+            <div id="practice-feedback" class="feedback">알맞은 키 조합을 누르세요.</div>
+          </article>
+          <div class="question-actions"><button type="button" class="btn btn-outline" id="reveal-answer">정답 보기</button></div>
+        </div>
+        <div id="practice-result" hidden></div>
+      </section>
+      <section id="panel-time" class="panel" role="tabpanel" aria-labelledby="tab-time" hidden>
+        <div class="panel-heading"><div><div class="section-overline">타임어택</div><h2>타임어택</h2><p>60초 동안 몇 개의 단축키를 맞힐 수 있을까요?</p></div></div>
+        <div id="time-intro" class="time-intro surface">
+          <div class="time-big">60초</div>
+          <p>문제를 보고 단축키를 누르세요.<br>틀리면 다시 시도하고, 어려우면 건너뛸 수 있어요.</p>
+          <button type="button" id="time-start" class="btn btn-primary">시작</button>
+        </div>
+        <div id="time-play" hidden>
+          <div class="time-summary">
+            <div class="timer-card surface">
+              <div class="progress-label-row" style="margin-bottom:0"><span>남은 시간</span><span id="time-left" class="timer-value">60초</span></div>
+              <div class="progress-track" role="progressbar" aria-label="남은 시간" aria-valuemin="0" aria-valuemax="60" aria-valuenow="60" id="time-progress-role"><div id="time-bar" class="progress-fill" style="width:100%"></div></div>
+            </div>
+            <div class="time-stats surface">
+              <div class="stat-mini"><span>맞힘</span><strong id="time-correct">0</strong></div>
+              <div class="stat-mini"><span>틀림</span><strong id="time-wrong">0</strong></div>
+              <div class="stat-mini"><span>건너뜀</span><strong id="time-skipped">0</strong></div>
+            </div>
+          </div>
+          <article id="time-card" class="question-card surface" aria-live="polite" aria-atomic="true">
+            <div class="question-top">지금 문제</div>
+            <h3 id="time-question-title"></h3>
+            <p id="time-question-desc" class="question-desc"></p>
+            <div id="time-feedback" class="feedback">알맞은 키 조합을 누르세요.</div>
+          </article>
+          <div class="question-actions"><button type="button" class="btn btn-outline" id="time-skip">건너뛰기</button></div>
+        </div>
+        <div id="time-result" hidden></div>
+      </section>
+      <section id="panel-vscode" class="panel guide" role="tabpanel" aria-labelledby="tab-vscode" hidden></section>
+      <section id="panel-browser" class="panel guide" role="tabpanel" aria-labelledby="tab-browser" hidden></section>
+      <section id="panel-mac" class="panel guide" role="tabpanel" aria-labelledby="tab-mac" hidden></section>
+      <section id="keyboard-section" class="keyboard-section" aria-label="Mac 키보드">
+        <div class="keyboard-top">
+          <div><h2 class="keyboard-title">Mac 키보드</h2><p class="keyboard-note">키를 누르고 있는 동안 해당 키가 밝게 표시됩니다.</p></div>
+          <div class="live-keys"><span class="label">지금 누른 조합</span><div id="pressed-combo" class="value" aria-live="off">—</div></div>
+        </div>
+        <div class="keyboard-frame"><div class="keyboard" id="keyboard" aria-hidden="true"></div></div>
+      </section>
+    </main>
+  </div>
+  <script>
+  "use strict";
+  // 이 파일의 HTML, CSS, 데이터, JavaScript는 모두 오프라인에서 동작합니다.
+  const PRACTICE_ITEMS = [
+    {combo:'⌘ P',        code:'KeyP',       meta:true,  title:'파일 이름으로 빠르게 열기', desc:'파일 이름을 입력해 원하는 파일을 빠르게 엽니다.'},
+    {combo:'⌘ ⇧ P',      code:'KeyP',       meta:true, shift:true, title:'명령 팔레트 열기', desc:'VS Code의 모든 기능을 이름으로 찾아 실행합니다.'},
+    {combo:'⌘ B',        code:'KeyB',       meta:true,  title:'사이드바 보이기·숨기기', desc:'왼쪽 사이드바를 표시하거나 숨깁니다.'},
+    {combo:'⌘ /',        code:'Slash',      meta:true,  title:'줄 주석 달기·없애기', desc:'현재 줄에 주석을 추가하거나 제거합니다.'},
+    {combo:'⌘ D',        code:'KeyD',       meta:true,  title:'같은 단어 하나 더 선택하기', desc:'같은 단어를 다음 위치에서 하나 더 선택합니다.'},
+    {combo:'⌥ ↑',        code:'ArrowUp',    alt:true,   title:'줄을 위로 옮기기', desc:'현재 줄을 한 줄 위로 이동합니다.'},
+    {combo:'⌥ ↓',        code:'ArrowDown',  alt:true,   title:'줄을 아래로 옮기기', desc:'현재 줄을 한 줄 아래로 이동합니다.'},
+    {combo:'⇧ ⌥ ↓',      code:'ArrowDown',  alt:true, shift:true, title:'줄을 아래로 복사하기', desc:'현재 줄을 복제해 바로 아래에 넣습니다.'},
+    {combo:'⌘ ⇧ K',      code:'KeyK',       meta:true, shift:true, title:'줄 지우기', desc:'커서가 있는 줄 전체를 지웁니다.'},
+    {combo:'⌘ Enter',    code:'Enter',      meta:true,  title:'아래에 새 줄 넣기', desc:'현재 줄 아래에 새 줄을 만듭니다.'},
+    {combo:'⌘ ⇧ Enter',  code:'Enter',      meta:true, shift:true, title:'위에 새 줄 넣기', desc:'현재 줄 위에 새 줄을 만듭니다.'},
+    {combo:'⌥ ⌘ F',      code:'KeyF',       alt:true, meta:true, title:'찾아 바꾸기', desc:'찾은 텍스트를 다른 텍스트로 바꿉니다.'},
+    {combo:'⌘ ⇧ F',      code:'KeyF',       meta:true, shift:true, title:'모든 파일에서 찾기', desc:'작업 공간의 모든 파일에서 텍스트를 찾습니다.'},
+    {combo:'⌃ `',        code:'Backquote',  ctrl:true,  title:'터미널 열기·닫기', desc:'VS Code의 통합 터미널을 표시하거나 숨깁니다.'},
+    {combo:'⇧ ⌥ F',      code:'KeyF',       alt:true, shift:true, title:'문서 서식 맞추기', desc:'문서를 설정한 서식에 맞게 정리합니다.'}
+  ];
+  const BROWSER_ITEMS = [
+    ['⌘ T','새 탭 열기'], ['⌘ W','현재 탭 닫기'], ['⌘ ⇧ T','방금 닫은 탭 다시 열기'],
+    ['⌘ L','주소창으로 이동'], ['⌘ R','새로고침'], ['⌘ ⇧ R','강력 새로고침'],
+    ['⌘ F','현재 페이지에서 찾기'], ['⌘ D','현재 페이지를 북마크에 추가'], ['⌥ ⌘ I','개발자 도구 열기'],
+    ['⌘ [','이전 페이지로 이동'], ['⌘ ]','다음 페이지로 이동'],
+    ['⌘ +','페이지 확대'], ['⌘ −','페이지 축소'], ['⌘ 0','페이지 원래 크기로'],
+    ['⌘ ⇧ N','시크릿 창 열기']
+  ];
+  const MAC_ITEMS = [
+    ['⌘ C','복사'], ['⌘ V','붙여넣기'], ['⌘ X','잘라내기'],
+    ['⌘ Z','실행 취소'], ['⌘ ⇧ Z','다시 실행'], ['⌘ A','전체 선택'], ['⌘ S','저장'],
+    ['⌘ W','창 닫기'], ['⌘ Q','앱 종료'], ['⌘ Tab','앱 전환'], ['⌘ Space','Spotlight 검색'],
+    ['⌘ ⇧ 3','전체 화면 캡처'], ['⌘ ⇧ 4','일부 화면 캡처'], ['⌘ ⇧ 5','화면 캡처 도구 열기'],
+    ['⌥ ⌘ Esc','강제 종료 창 열기'], ['⌃ ⌘ Q','화면 잠금']
+  ];
+  const $ = (id) => document.getElementById(id);
+  const MOD_CODES = {meta:['MetaLeft','MetaRight'], shift:['ShiftLeft','ShiftRight'], alt:['AltLeft','AltRight'], ctrl:['ControlLeft','ControlRight']};
+  const codeLabels = {Backquote:'`', Minus:'−', Equal:'=', BracketLeft:'[', BracketRight:']', Backslash:'\\', Semicolon:';', Quote:"'", Comma:',', Period:'.', Slash:'/', ArrowUp:'↑', ArrowDown:'↓', ArrowLeft:'←', ArrowRight:'→', Enter:'Enter', Space:'Space', Tab:'Tab', Backspace:'⌫', Escape:'Esc'};
+  const keyboardRows = [
+    [{c:'Escape',l:'esc',u:1.2}, ...Array.from({length:12},(_,i)=>({c:'F'+(i+1),l:'F'+(i+1)})), {c:'Power',l:'전원',u:1.2}],
+    [{c:'Backquote',l:'`'}, ...'1234567890'.split('').map(n=>({c:'Digit'+n,l:n})), {c:'Minus',l:'−'}, {c:'Equal',l:'='}, {c:'Backspace',l:'⌫',s:'지우기',u:1.9}],
+    [{c:'Tab',l:'⇥',s:'탭',u:1.5}, ...'QWERTYUIOP'.split('').map(n=>({c:'Key'+n,l:n})), {c:'BracketLeft',l:'['}, {c:'BracketRight',l:']'}, {c:'Backslash',l:'\\',u:1.5}],
+    [{c:'CapsLock',l:'⇪',s:'대문자',u:1.85}, ...'ASDFGHJKL'.split('').map(n=>({c:'Key'+n,l:n})), {c:'Semicolon',l:';'}, {c:'Quote',l:"'"}, {c:'Enter',l:'↵',s:'리턴',u:2.05}],
+    [{c:'ShiftLeft',l:'⇧',s:'쉬프트',u:2.5}, ...'ZXCVBNM'.split('').map(n=>({c:'Key'+n,l:n})), {c:'Comma',l:','}, {c:'Period',l:'.'}, {c:'Slash',l:'/'}, {c:'ShiftRight',l:'⇧',s:'쉬프트',u:2.5}],
+    [{c:'Fn',l:'fn',u:.85}, {c:'ControlLeft',l:'⌃',s:'컨트롤',u:1.2}, {c:'AltLeft',l:'⌥',s:'옵션',u:1.2}, {c:'MetaLeft',l:'⌘',s:'커맨드',u:1.45}, {c:'Space',l:'',u:5.7}, {c:'MetaRight',l:'⌘',s:'커맨드',u:1.45}, {c:'AltRight',l:'⌥',s:'옵션',u:1.2}, {arrowGroup:true}]
+  ];
+  const state = {tab:'practice', pressed:new Set(), practice:null, previousOrder:null, time:{status:'ready'}, practiceTimeout:null, timeTimeout:null, clock:null};
+  const REPEAT_IGNORED = new Set(['CapsLock','Fn','Power','Escape','Tab','Backspace']);
+  const PROTECTED_CODES = new Set(PRACTICE_ITEMS.map(i=>i.code));
+
+  function escapeHTML(s) { return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+  function shuffleDifferent(oldOrder) {
+    const result = PRACTICE_ITEMS.map((_,i)=>i);
+    for (let i=result.length-1; i>0; i--) { const j=Math.floor(Math.random()*(i+1)); [result[i],result[j]]=[result[j],result[i]]; }
+    if (oldOrder && result.every((n,i)=>n===oldOrder[i])) result.push(result.shift());
+    return result;
+  }
+  function keyMarkup(k) {
+    const u=k.u||1;
+    return '<div class="key'+(k.s?' wide-label':'')+'" data-code="'+escapeHTML(k.c)+'" style="--u:'+u+'"><span>'+escapeHTML(k.l)+'</span>'+(k.s?'<small>'+escapeHTML(k.s)+'</small>':'')+'</div>';
+  }
+  function buildKeyboard() {
+    $('keyboard').innerHTML=keyboardRows.map((row,ri)=>'<div class="key-row'+(ri===0?' key-row-top':'')+'">'+row.map(k=>k.arrowGroup
+      ? '<div class="arrow-group">'+keyMarkup({c:'ArrowLeft',l:'←'})+'<div class="arrow-stack">'+keyMarkup({c:'ArrowUp',l:'↑'})+keyMarkup({c:'ArrowDown',l:'↓'})+'</div>'+keyMarkup({c:'ArrowRight',l:'→'})+'</div>'
+      : keyMarkup(k)).join('')+'</div>').join('');
+  }
+  function buildGuide(tab,subtitle,items) {
+    const table=items.map(([combo,desc])=>'<tr><td>'+escapeHTML(combo)+'</td><td>'+escapeHTML(desc)+'</td></tr>').join('');
+    $('panel-'+tab).innerHTML='<div class="panel-heading"><div><div class="section-overline">단축키 설명서</div><h2>'+escapeHTML(({vscode:'VS Code',browser:'브라우저',mac:'Mac 기본'})[tab])+'</h2><p>'+escapeHTML(subtitle)+'</p></div></div><div class="guide-table-wrap surface"><table class="guide-table"><thead><tr><th scope="col">키</th><th scope="col">하는 일</th></tr></thead><tbody>'+table+'</tbody></table></div>';
+  }
+  function renderGuides() {
+    buildGuide('vscode','연습 모드에 나오는 VS Code 단축키 15개입니다.',PRACTICE_ITEMS.map(i=>[i.combo,i.title]));
+    buildGuide('browser','Chrome 브라우저에서 사용하는 단축키입니다.',BROWSER_ITEMS);
+    buildGuide('mac','Mac에서 기본으로 사용하는 단축키입니다.',MAC_ITEMS);
+  }
+  function clearHeld() { state.pressed.clear(); updateKeyboard(); }
+  function switchTab(tab) {
+    if(!['practice','time','vscode','browser','mac'].includes(tab)) return;
+    state.tab=tab;
+    document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===tab?'true':'false'));
+    document.querySelectorAll('.panel').forEach(p=>p.hidden=p.id!=='panel-'+tab);
+    $('keyboard-section').hidden=!['practice','time'].includes(tab) || (tab==='practice' && state.practice.status==='done') || (tab==='time' && state.time.status==='done');
+    clearHeld();
+  }
+  function stopTransition(mode) { const key=mode+'Timeout'; if(state[key]!==null) {clearTimeout(state[key]); state[key]=null;} }
+  function newPractice() {
+    stopTransition('practice');
+    const order=shuffleDifferent(state.previousOrder);
+    state.previousOrder=order.slice();
+    state.practice={status:'playing',order,index:0,wrong:0,firstCorrect:0,review:new Set(),revealed:false,failed:false,locked:false,feedback:'',tone:''};
+    $('practice-play').hidden=false; $('practice-result').hidden=true;
+    renderPractice();
+    if(state.tab==='practice') $('keyboard-section').hidden=false;
+  }
+  function practiceQuestion() { return PRACTICE_ITEMS[state.practice.order[state.practice.index]]; }
+  function setCard(card, tone) {
+    card.classList.toggle('is-wrong',tone==='wrong');
+    card.classList.toggle('is-correct',tone==='correct');
+  }
+  function renderPractice() {
+    const p=state.practice;
+    if(p.status!=='playing') return;
+    const q=practiceQuestion();
+    $('practice-index').textContent=p.index+1;
+    $('practice-question-number').textContent='문제 '+String(p.index+1).padStart(2,'0');
+    $('practice-progress-role').setAttribute('aria-valuenow',p.index+1);
+    $('practice-bar').style.width=((p.index+1)/15*100)+'%';
+    $('practice-question-title').textContent=q.title;
+    $('practice-question-desc').textContent=q.desc;
+    $('practice-feedback').textContent=p.feedback||'알맞은 키 조합을 누르세요.';
+    setCard($('practice-card'),p.tone);
+    $('reveal-answer').disabled=p.locked;
+    updateKeyboard();
+  }
+  function revealAnswer() {
+    const p=state.practice;
+    if(state.tab!=='practice'||p.status!=='playing'||p.locked) return;
+    p.revealed=true;
+    p.review.add(p.order[p.index]);
+    p.feedback='정답: '+practiceQuestion().combo+' · 직접 눌러 보세요.';
+    p.tone=''; renderPractice();
+  }
+  function handlePractice(chord) {
+    const p=state.practice;
+    if(!p || p.status!=='playing'||p.locked) return;
+    const q=practiceQuestion();
+    if (matches(q,chord)) {
+      if(!p.failed&&!p.revealed) p.firstCorrect++;
+      p.tone='correct'; p.feedback='맞았어요! '+q.combo; p.locked=true;
+      renderPractice();
+      state.practiceTimeout=setTimeout(()=>{
+        state.practiceTimeout=null;
+        if(p!==state.practice||p.status!=='playing') return;
+        if(p.index===14) finishPractice();
+        else {p.index++; p.failed=false; p.revealed=false; p.locked=false; p.tone=''; p.feedback=''; renderPractice();}
+      },650);
+    } else {
+      p.wrong++; p.failed=true; p.review.add(p.order[p.index]);
+      p.tone='wrong'; p.feedback='지금 누른 키: '+formatChord(chord)+'. 다시 눌러 보세요.';
+      renderPractice();
+    }
+  }
+  function formatPercent(n) { return (n/15*100).toFixed(0)+'%'; }
+  function dateDetails(d) {
+    const pad=n=>String(n).padStart(2,'0');
+    const stamp=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+    const readable=d.getFullYear()+'. '+pad(d.getMonth()+1)+'. '+pad(d.getDate())+'. '+pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());
+    return {stamp,readable};
+  }
+  function finishPractice() {
+    const p=state.practice;
+    if(p.status!=='playing') return;
+    p.status='done'; p.finishedAt=new Date(); p.reviewList=p.order.filter(id=>p.review.has(id));
+    $('practice-play').hidden=true; $('practice-result').hidden=false;
+    const list=p.reviewList.length?'<ul class="review-items">'+p.reviewList.map(id=>'<li><span>'+escapeHTML(PRACTICE_ITEMS[id].title)+'</span><span class="combo">'+escapeHTML(PRACTICE_ITEMS[id].combo)+'</span></li>').join('')+'</ul>':'<p class="no-review">다시 연습할 단축키가 없습니다.</p>';
+    $('practice-result').innerHTML='<div class="result surface"><div class="result-header"><div class="result-icon">✓</div><div><h2>연습 완료!</h2><p class="result-sub">'+escapeHTML(dateDetails(p.finishedAt).readable)+'</p></div></div><div class="result-score">첫 시도 정답 <strong>'+p.firstCorrect+' / 15개 ('+formatPercent(p.firstCorrect)+')</strong></div><div class="result-secondary">틀린 횟수 '+p.wrong+'회</div><div class="result-divider"></div><h3 class="review-title">다시 연습할 단축키</h3>'+list+'<div class="result-buttons"><button class="btn btn-primary" id="practice-save" type="button">결과 이미지 저장</button><button class="btn btn-outline" id="practice-again" type="button">다시 연습하기</button></div></div>';
+    $('practice-save').addEventListener('click',()=>saveResult('practice'));
+    $('practice-again').addEventListener('click',()=>{clearHeld();newPractice();});
+    if(state.tab==='practice') $('keyboard-section').hidden=true;
+    clearHeld();
+  }
+  function renderTime() {
+    const t=state.time;
+    $('time-intro').hidden=t.status!=='ready';
+    $('time-play').hidden=t.status!=='playing';
+    $('time-result').hidden=t.status!=='done';
+    if(t.status!=='playing') return;
+    $('time-correct').textContent=t.correct;
+    $('time-wrong').textContent=t.wrong;
+    $('time-skipped').textContent=t.skipped;
+    $('time-left').textContent=t.remaining+'초';
+    $('time-bar').style.width=(t.remaining/60*100)+'%';
+    $('time-progress-role').setAttribute('aria-valuenow',t.remaining);
+    const q=PRACTICE_ITEMS[t.current];
+    $('time-question-title').textContent=q.title;
+    $('time-question-desc').textContent=q.desc;
+    $('time-feedback').textContent=t.feedback||'알맞은 키 조합을 누르세요.';
+    $('time-skip').disabled=t.locked;
+    setCard($('time-card'),t.tone);
+  }
+  function pickTimeQuestion(previous) {
+    let next=Math.floor(Math.random()*PRACTICE_ITEMS.length);
+    if(next===previous) next=(next+1+Math.floor(Math.random()*(PRACTICE_ITEMS.length-1)))%PRACTICE_ITEMS.length;
+    return next;
+  }
+  function startTime() {
+    if(state.clock!==null) {clearInterval(state.clock);state.clock=null;}
+    stopTransition('time'); clearHeld();
+    const t={status:'playing',startedAt:performance.now(),deadline:performance.now()+60000,remaining:60,current:pickTimeQuestion(-1),correct:0,wrong:0,skipped:0,feedback:'',tone:'',locked:false};
+    state.time=t;
+    renderTime();
+    state.clock=setInterval(()=>tickTime(t),100);
+    if(state.tab==='time') $('keyboard-section').hidden=false;
+  }
+  function tickTime(t) {
+    if(t!==state.time||t.status!=='playing') return;
+    const remaining=Math.max(0,Math.ceil((t.deadline-performance.now())/1000));
+    if(remaining===0) {finishTime();return;}
+    if(t.remaining!==remaining) {t.remaining=remaining; renderTime();}
+  }
+  function advanceTime() {
+    const t=state.time;
+    t.current=pickTimeQuestion(t.current); t.feedback=''; t.tone=''; t.locked=false;
+    renderTime();
+  }
+  function handleTime(chord) {
+    const t=state.time;
+    if(state.tab!=='time'||t.status!=='playing'||t.locked) return;
+    if(performance.now()>=t.deadline) {finishTime();return;}
+    const q=PRACTICE_ITEMS[t.current];
+    if(matches(q,chord)) {
+      t.correct++; t.tone='correct'; t.feedback='맞았어요! '+q.combo; t.locked=true;
+      renderTime();
+      state.timeTimeout=setTimeout(()=>{
+        state.timeTimeout=null;
+        if(t===state.time&&t.status==='playing') {
+          if(performance.now()>=t.deadline) finishTime(); else advanceTime();
+        }
+      },320);
+    } else {
+      t.wrong++; t.tone='wrong'; t.feedback='지금 누른 키: '+formatChord(chord)+'. 다시 눌러 보세요.';
+      renderTime();
+    }
+  }
+  function skipTime() {
+    const t=state.time;
+    if(state.tab!=='time'||t.status!=='playing'||t.locked) return;
+    if(performance.now()>=t.deadline) {finishTime();return;}
+    t.skipped++;advanceTime();
+  }
+  function finishTime() {
+    const t=state.time;
+    if(t.status!=='playing') return;
+    if(state.clock!==null) {clearInterval(state.clock);state.clock=null;}
+    stopTransition('time'); t.status='done'; t.remaining=0; t.finishedAt=new Date();
+    $('time-intro').hidden=true; $('time-play').hidden=true; $('time-result').hidden=false;
+    $('time-result').innerHTML='<div class="result surface"><div class="result-header"><div class="result-icon">✓</div><div><h2>타임어택 완료!</h2><p class="result-sub">'+escapeHTML(dateDetails(t.finishedAt).readable)+'</p></div></div><div class="result-score">맞힘 <strong>'+t.correct+'</strong> · 틀림 <strong>'+t.wrong+'</strong> · 건너뜀 <strong>'+t.skipped+'</strong></div><div class="result-secondary">60초 동안의 기록</div><div class="result-buttons"><button class="btn btn-primary" id="time-save" type="button">결과 이미지 저장</button><button class="btn btn-outline" id="time-again" type="button">다시 하기</button></div></div>';
+    $('time-save').addEventListener('click',()=>saveResult('time'));
+    $('time-again').addEventListener('click',startTime);
+    if(state.tab==='time') $('keyboard-section').hidden=true;
+    clearHeld();
+  }
+  function matches(item,chord) {
+    return item.code===chord.code&&!!item.meta===chord.meta&&!!item.shift===chord.shift&&!!item.alt===chord.alt&&!!item.ctrl===chord.ctrl;
+  }
+  function nonModLabel(code) {
+    if(/^Key[A-Z]$/.test(code)) return code.substring(3);
+    if(/^Digit[0-9]$/.test(code)) return code.substring(5);
+    if(/^F\d+$/.test(code)) return code;
+    return codeLabels[code]||code||'';
+  }
+  function formatChord(c) {
+    // 조합의 기호 순서는 기획서의 단축키 표기를 따릅니다.
+    const parts=[];
+    if(c.ctrl) parts.push('⌃');
+    if(c.alt&&c.shift) {parts.push('⇧');parts.push('⌥');}
+    else if(c.alt) parts.push('⌥');
+    if(c.meta) parts.push('⌘');
+    if(c.shift&&!c.alt) parts.push('⇧');
+    if(c.code) parts.push(nonModLabel(c.code));
+    return parts.join(' ')||'—';
+  }
+  function currentChord(code) {
+    const p=state.pressed;
+    return {code:code||'',meta:MOD_CODES.meta.some(c=>p.has(c)),alt:MOD_CODES.alt.some(c=>p.has(c)),ctrl:MOD_CODES.ctrl.some(c=>p.has(c)),shift:MOD_CODES.shift.some(c=>p.has(c))};
+  }
+  function syncModifiers(e) {
+    for(const [type,codes] of Object.entries(MOD_CODES)) {
+      const active=!!e[type==='ctrl'?'ctrlKey':type+'Key'];
+      if(!active) codes.forEach(c=>state.pressed.delete(c));
+      else if(!codes.some(c=>state.pressed.has(c))) state.pressed.add(codes[0]);
+    }
+  }
+  function hintCodes() {
+    const p=state.practice;
+    if(state.tab!=='practice'||!p||p.status!=='playing'||!p.revealed) return new Set();
+    const q=practiceQuestion(), values=[q.code];
+    for(const [name,codes] of Object.entries(MOD_CODES)) if(q[name]) values.push(codes[0]);
+    return new Set(values);
+  }
+  function updateKeyboard() {
+    const p=state.pressed;
+    const primary=[...p].filter(c=>!Object.values(MOD_CODES).some(codes=>codes.includes(c)) && c!=='Fn');
+    $('pressed-combo').textContent=formatChord(currentChord(primary.at(-1)||''));
+    const hint=hintCodes();
+    $('keyboard').querySelectorAll('.key').forEach(el=>{
+      el.classList.toggle('is-active',p.has(el.dataset.code));
+      el.classList.toggle('is-hint',hint.has(el.dataset.code));
+    });
+  }
+  function onKeyDown(e) {
+    if(!['practice','time'].includes(state.tab)) return;
+    if(document.documentElement.classList.contains('device-unsupported')||window.matchMedia('(max-width: 900px), (pointer: coarse)').matches) return;
+    const code=e.code;
+    const isMod=Object.values(MOD_CODES).some(codes=>codes.includes(code));
+    // 학습 대상 단축키의 브라우저 기본 동작(인쇄, 북마크 등)을 실행하지 않습니다.
+    const activeModifiers=e.metaKey||e.altKey||e.ctrlKey||e.shiftKey;
+    if(PROTECTED_CODES.has(code)&&activeModifiers) e.preventDefault();
+    if(e.repeat) return;
+    if(code && state.pressed.has(code)) return;
+    if(code) state.pressed.add(code);
+    syncModifiers(e);
+    updateKeyboard();
+    if(isMod||REPEAT_IGNORED.has(code)||!code||code==='Space') return;
+    // 버튼을 Enter로 조작할 때는 문제 답안으로 세지 않습니다.
+    if(code==='Enter' && e.target && e.target.closest && e.target.closest('button') && !activeModifiers) return;
+    const chord=currentChord(code);
+    if(state.tab==='practice') handlePractice(chord);
+    else if(state.tab==='time') handleTime(chord);
+  }
+  function onKeyUp(e) {
+    if(!['practice','time'].includes(state.tab)) return;
+    state.pressed.delete(e.code);
+    syncModifiers(e);
+    // macOS는 ⌘를 누른 채 사용한 문자 키의 keyup을 전달하지 않을 수 있습니다.
+    if(e.code==='MetaLeft'||e.code==='MetaRight') {
+      for(const code of [...state.pressed]) if(!Object.values(MOD_CODES).some(codes=>codes.includes(code))) state.pressed.delete(code);
+    }
+    updateKeyboard();
+  }
+
+  // 외부 라이브러리 없이 Canvas API로 결과를 PNG 이미지로 만듭니다.
+  function saveResult(mode) {
+    const data=mode==='practice'?state.practice:state.time;
+    if(!data||data.status!=='done') return;
+    const isPractice=mode==='practice';
+    const date=dateDetails(data.finishedAt);
+    const review=isPractice?data.reviewList:[];
+    const W=1120, H=isPractice?450+Math.max(1,review.length)*47:415;
+    const canvas=document.createElement('canvas');
+    canvas.width=W*2;canvas.height=H*2;
+    const ctx=canvas.getContext('2d'); if(!ctx) return;
+    ctx.scale(2,2);
+    ctx.fillStyle='#f3f6fc';ctx.fillRect(0,0,W,H);
+    rounded(ctx,40,34,W-80,H-68,28,'#ffffff');
+    rounded(ctx,77,73,62,62,16,'#315dda');
+    ctx.textAlign='center';textAt(ctx,'⌘',108,117,'bold 41px -apple-system, BlinkMacSystemFont, sans-serif','#ffffff');ctx.textAlign='left';
+    textAt(ctx,'Mac 단축키 연습장',162,98,'bold 28px -apple-system, BlinkMacSystemFont, sans-serif','#192538');
+    textAt(ctx,isPractice?'연습 모드':'타임어택',162,127,'600 19px -apple-system, BlinkMacSystemFont, sans-serif','#315dda');
+    textAt(ctx,date.readable,78,180,'500 18px -apple-system, BlinkMacSystemFont, sans-serif','#68758a');
+    if(isPractice) {
+      textAt(ctx,'첫 시도 정답 '+data.firstCorrect+' / 15개 ('+formatPercent(data.firstCorrect)+')',78,243,'bold 38px -apple-system, BlinkMacSystemFont, sans-serif','#192538');
+      textAt(ctx,'틀린 횟수 '+data.wrong+'회',79,279,'600 20px -apple-system, BlinkMacSystemFont, sans-serif','#596880');
+      ctx.strokeStyle='#e3e9f2';ctx.beginPath();ctx.moveTo(79,313);ctx.lineTo(W-79,313);ctx.stroke();
+      textAt(ctx,'다시 연습할 단축키',78,352,'bold 22px -apple-system, BlinkMacSystemFont, sans-serif','#192538');
+      if(review.length) review.forEach((id,i)=>{
+        const y=393+i*47;
+        textAt(ctx,PRACTICE_ITEMS[id].title,82,y,'600 18px -apple-system, BlinkMacSystemFont, sans-serif','#3b485f');
+        ctx.textAlign='right';textAt(ctx,PRACTICE_ITEMS[id].combo,W-85,y,'bold 20px -apple-system, BlinkMacSystemFont, sans-serif','#315dda');ctx.textAlign='left';
+      });
+      else textAt(ctx,'다시 연습할 단축키가 없습니다.',82,394,'500 18px -apple-system, BlinkMacSystemFont, sans-serif','#6d7b91');
+    } else {
+      textAt(ctx,'맞힘 '+data.correct+' · 틀림 '+data.wrong+' · 건너뜀 '+data.skipped,78,257,'bold 42px -apple-system, BlinkMacSystemFont, sans-serif','#192538');
+      textAt(ctx,'60초 동안의 기록',79,307,'600 21px -apple-system, BlinkMacSystemFont, sans-serif','#596880');
+    }
+    const filename='단축키연습_'+(isPractice?'연습모드':'타임어택')+'_'+date.stamp+'.png';
+    const a=document.createElement('a'); a.download=filename; a.href=canvas.toDataURL('image/png');
+    document.body.appendChild(a);a.click();a.remove();
+  }
+  function rounded(ctx,x,y,w,h,r,color) {
+    ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=color;ctx.fill();
+  }
+  function textAt(ctx,value,x,y,font,color) {
+    ctx.font=font;ctx.fillStyle=color;ctx.fillText(value,x,y);
+  }
+
+  function boot() {
+    const tablet=/iPad|iPhone|iPod|Android|Mobile|Tablet/i.test(navigator.userAgent) || (navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+    if(tablet) document.documentElement.classList.add('device-unsupported');
+    buildKeyboard();renderGuides();newPractice();renderTime();switchTab('practice');
+    document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
+    $('reveal-answer').addEventListener('click',revealAnswer);
+    $('time-start').addEventListener('click',startTime);
+    $('time-skip').addEventListener('click',skipTime);
+    window.addEventListener('keydown',onKeyDown,true);
+    window.addEventListener('keyup',onKeyUp,true);
+    window.addEventListener('blur',clearHeld);
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)clearHeld();});
+  }
+  boot();
+  </script>
+</body>
+</html>
